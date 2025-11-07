@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# Count how many quotes there are
+count=$(jq length $HOME/bin/data.json)
+
+# Pick a random index between 0 and count-1
+index=$((RANDOM % count))
+
+# Print the quote at that index
+jq -r ".[$index].quote" $HOME/bin/data.json
+
